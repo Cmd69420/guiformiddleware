@@ -1,35 +1,27 @@
-import winston from 'winston';
-import { config } from '../config/config.js';
+const winston = require("winston");
+const path = require("path");
+const { app } = require("electron");
 
-const logFormat = winston.format.combine(
-  winston.format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-  winston.format.printf(info => {
-    return `${info.timestamp} [${info.level.toUpperCase()}]: ${info.message}`;
-  })
-);
+const logDir = app
+  ? path.join(app.getPath("userData"), "logs")
+  : path.join(process.cwd(), "logs");
 
-export const logger = winston.createLogger({
-  level: config.logging.level,
-  format: logFormat,
+const logger = winston.createLogger({
+  level: "info",
+  format: winston.format.combine(
+    winston.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
+    winston.format.printf(
+      info => `${info.timestamp} [${info.level.toUpperCase()}] ${info.message}`
+    )
+  ),
   transports: [
-    new winston.transports.Console({
-      format: winston.format.combine(
-        winston.format.colorize(),
-        logFormat
-      )
-    }),
+    new winston.transports.Console(),
     new winston.transports.File({
-      filename: 'logs/sync.log',
-      maxsize: 5242880, // 5MB
-      maxFiles: 5
-    }),
-    new winston.transports.File({
-      filename: 'logs/error.log',
-      level: 'error',
-      maxsize: 5242880,
+      filename: path.join(logDir, "app.log"),
+      maxsize: 5 * 1024 * 1024,
       maxFiles: 5
     })
   ]
 });
 
-export default logger;
+module.exports = logger;

@@ -1,14 +1,13 @@
-import axios from 'axios';
-import xml2js from 'xml2js';
-import { config } from '../config/config.js';
-import { logger } from '../utils/logger.js';
+const axios = require('axios');
+const xml2js = require('xml2js');
+const logger = require("../utils/logger");
 
-export class TallyConnector {
-  constructor() {
-    this.tallyUrl = config.tally.url();
-    this.companyName = config.tally.companyName;
-    this.username = config.tally.username;
-    this.password = config.tally.password;
+class TallyConnector {
+  constructor(tallyUrl, companyName, username = '', password = '') {
+    this.tallyUrl = tallyUrl || 'http://localhost:9000';
+    this.companyName = companyName || '';
+    this.username = username || '';
+    this.password = password || '';
   }
 
   async fetchLedgers() {
@@ -200,5 +199,4 @@ export class TallyConnector {
     }
   }
 }
-
-export default TallyConnector;
+module.exports = TallyConnector;

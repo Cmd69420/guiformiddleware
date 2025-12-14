@@ -1,28 +1,77 @@
 {
-  "name": "tally-sync-middleware",
+  "name": "tally-middleware-desktop",
   "version": "1.0.0",
-  "description": "Middleware to sync Tally ERP data with backend",
-  "type": "module",
-  "main": "src/index.js",
+  "description": "Tally ERP Middleware for GeoTrack - Desktop Application",
+  "main": "src/main.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "nodemon src/index.js",
-    "sync": "node src/manual-sync.js",
-    "autosync": "node src/auto-sync.js",
-    "test": "node src/test-connection.js"
+    "start": "electron .",
+    "dev": "cross-env NODE_ENV=development electron .",
+    "build": "electron-builder --win --x64",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build:all": "electron-builder --win --mac --linux",
+    "postinstall": "electron-builder install-app-deps"
   },
+  "keywords": [
+    "tally",
+    "middleware",
+    "geotrack",
+    "sync",
+    "erp"
+  ],
+  "author": "Your Company",
+  "license": "MIT",
   "dependencies": {
     "axios": "^1.6.0",
-    "cross-spawn": "^7.0.6",
-    "dotenv": "^16.3.1",
-    "inquirer": "^13.0.2",
-    "node-cron": "^3.0.3",
-    "pg": "^8.16.3",
-    "uuid": "^13.0.0",
-    "winston": "^3.11.0",
-    "xml2js": "^0.6.2"
+    "xml2js": "^0.6.2",
+    "electron-store": "^8.1.0",
+    "winston": "^3.11.0"
   },
   "devDependencies": {
-    "nodemon": "^3.0.1"
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "cross-env": "^7.0.3"
+  },
+  "build": {
+    "appId": "com.geotrack.tally-middleware",
+    "productName": "Tally Middleware",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "app/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icons/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tally Middleware"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icons/icon.icns",
+      "category": "public.app-category.business"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icons/icon.png",
+      "category": "Office"
+    }
   }
 }
