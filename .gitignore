@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Electron (removed)
+electron/
+dist/
+build/
+
+# Env
+.env
+
+# Logs
+logs/*.log
