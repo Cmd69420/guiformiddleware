@@ -10,7 +10,12 @@
     "build:mac": "electron-builder --mac",
     "build:linux": "electron-builder --linux",
     "build:all": "electron-builder --win --mac --linux",
-    "postinstall": "electron-builder install-app-deps"
+    "postinstall": "electron-builder install-app-deps",
+    
+    "debug": "node scripts/debug-tally-extraction.js",
+    "preview": "node scripts/preview-and-validate.js",
+    "test:tally": "node scripts/debug-tally-extraction.js",
+    "validate": "node scripts/preview-and-validate.js"
   },
   "keywords": [
     "tally",
